@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Product</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand"><div class="logo">NS</div><div class="brand-text"><h1>NovaStore</h1></div></div>
+    <div></div>
+    <div class="header-actions"><a href="index.html" class="btn">Home</a><a href="cart.html" class="btn">Cart</a></div>
+  </header>
+
+  <main class="container" id="main">
+    <section class="content" style="grid-column:1/-1">
+      <div id="productDetail" class="card"></div>
+    </section>
+  </main>
+
+  <script src="products.js"></script>
+  <script>
+    const url = new URL(location.href);
+    const id = url.searchParams.get('id');
+    const p = window.CATALOG.products.find(x=>x.id===id);
+    const el = document.getElementById('productDetail');
+    if(!p){ el.innerHTML = '<p class="muted">Product not found.</p>'; }
+    else {
+      el.innerHTML = `
+        <div style="display:flex;gap:18px;flex-wrap:wrap">
+          <img src="${p.img}" alt="${p.title}" style="width:420px;height:320px;object-fit:cover;border-radius:10px">
+          <div style="flex:1">
+            <h2>${p.title}</h2>
+            <div class="muted">${p.category} • ⭐ ${p.rating}</div>
+            <p style="margin-top:12px">${p.desc}</p>
+            <div style="margin-top:12px;font-size:20px;font-weight:700">₹${p.price}</div>
+            <div style="margin-top:12px;display:flex;gap:8px">
+              <button id="addBtn" class="btn primary">Add to cart</button>
+              <a href="checkout.html" id="buyBtn" class="btn">Buy now</a>
+            </div>
+          </div>
+        </div>
+      `;
+      document.getElementById('addBtn').addEventListener('click', ()=>{
+        window.NovaStore.addToCart(p.id,1);
+        alert('Added to cart');
+      });
+      document.getElementById('buyBtn').addEventListener('click', ()=>{
+        window.NovaStore.addToCart(p.id,1);
+        location.href = 'checkout.html';
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Checkout</title><link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header"><div class="brand"><div class="logo">NS</div><div class="brand-text"><h1>NovaStore</h1></div></div><div></div><div class="header-actions"><a href="index.html" class="btn">Continue shopping</a></div></header>
+
+  <main class="container" id="main">
+    <section class="content" style="grid-column:1/-1">
+      <h2>Checkout</h2>
+      <div class="card" id="checkoutCard">
+        <div style="display:grid;grid-template-columns:1fr 360px;gap:18px">
+          <form id="checkoutForm" style="display:flex;flex-direction:column;gap:12px">
+            <h3>Shipping Details</h3>
+            <input id="name" placeholder="Full name" required>
+            <input id="email" type="email" placeholder="Email" required>
+            <input id="address" placeholder="Address line" required>
+            <div style="display:flex;gap:8px">
+              <input id="city" placeholder="City" required>
+              <input id="zip" placeholder="ZIP / PIN" required>
+            </div>
+
+            <h3>Payment (Simulated)</h3>
+            <input id="cardName" placeholder="Name on card" required>
+            <input id="cardNumber" placeholder="Card number (enter 4242 4242 4242 4242 to simulate success)" required>
+            <div style="display:flex;gap:8px">
+              <input id="exp" placeholder="MM/YY" required>
+              <input id="cvv" placeholder="CVV" required>
+            </div>
+
+            <div style="display:flex;gap:8px;align-items:center">
+              <button class="btn primary" type="submit">Pay now</button>
+              <div class="muted">All payments are simulated — no real charges.</div>
+            </div>
+          </form>
+
+          <aside class="card" style="height:fit-content">
+            <h3>Order summary</h3>
+            <div id="orderList"></div>
+            <div style="display:flex;justify-content:space-between;margin-top:12px"><strong>Total</strong><strong>₹<span id="orderTotal">0</span></strong></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="products.js"></script>
+  <script>
+    const cart = JSON.parse(localStorage.getItem('ns_cart')||'[]');
+    const orderList = document.getElementById('orderList');
+    const orderTotal = document.getElementById('orderTotal');
+    const form = document.getElementById('checkoutForm');
+
+    if(cart.length===0){ orderList.innerHTML = '<p class="muted">Your cart is empty.</p>'; orderTotal.textContent='0'; }
+    else {
+      let total = 0;
+      cart.forEach(it=>{
+        total += it.price*it.qty;
+        const div = document.createElement('div');
+        div.style.display='flex'; div.style.justifyContent='space-between'; div.style.marginBottom='8px';
+        div.innerHTML = `<div>${it.title} <span class="muted">x${it.qty}</span></div><div>₹${it.price*it.qty}</div>`;
+        orderList.appendChild(div);
+      });
+      orderTotal.textContent = total;
+    }
+
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      // Simple client-side validation & simulate payment
+      const cardNumber = document.getElementById('cardNumber').value.replace(/\s+/g,'');
+      // simulate successful payment when card number ends with 4242 or equals 4242424242424242
+      const success = cardNumber.endsWith('4242') || cardNumber === '4242424242424242';
+      const paymentStatus = success ? 'success' : 'failed';
+
+      // build order data
+      const order = {
+        id: 'ORD' + Date.now(),
+        items: cart,
+        total: parseFloat(orderTotal.textContent||0),
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        status: paymentStatus
+      };
+
+      // store order in localStorage (simple demo)
+      const orders = JSON.parse(localStorage.getItem('ns_orders')||'[]');
+      orders.push(order); localStorage.setItem('ns_orders', JSON.stringify(orders));
+
+      // clear cart if success
+      if(success){
+        localStorage.removeItem('ns_cart');
+        alert('Payment simulated as SUCCESS. You will be redirected to confirmation.');
+        location.href = `confirmation.html?order=${encodeURIComponent(order.id)}`;
+      } else {
+        alert('Payment simulation FAILED. Use card number ending with 4242 to simulate success.');
+      }
+    });
+  </script>
+</body>
+</html>

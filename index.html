@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon E-Commerce SPA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1 class="logo">NEON SHOP</h1>
+
+        <nav>
+            <button data-page="homePage">Home</button>
+            <button data-page="cartPage">Cart</button>
+            <button data-page="loginPage">Login</button>
+            <button id="themeToggle">🌙 Dark Mode</button>
+        </nav>
+    </header>
+
+    <!-- HOME PAGE -->
+    <section id="homePage" class="page">
+        <h2 class="title">Featured Products</h2>
+
+        <div class="category-buttons">
+            <button onclick="filterCategory('all')">All</button>
+            <button onclick="filterCategory('fashion')">Fashion</button>
+            <button onclick="filterCategory('electronics')">Electronics</button>
+        </div>
+
+        <div id="productList" class="product-grid"></div>
+    </section>
+
+    <!-- PRODUCT DETAILS -->
+    <section id="productDetails" class="page" style="display:none;">
+        <button class="back-btn" data-page="homePage">⬅ Back</button>
+
+        <img id="detailImage" class="detail-img">
+        <h2 id="detailName"></h2>
+        <p id="detailPrice"></p>
+
+        <button id="addToCartBtn" class="main-btn">Add to Cart</button>
+    </section>
+
+    <!-- CART PAGE -->
+    <section id="cartPage" class="page" style="display:none;">
+        <h2>Your Cart</h2>
+        <div id="cartItems"></div>
+
+        <h3 id="cartTotal"></h3>
+        <button id="checkoutBtn" class="main-btn" style="display:none;">Proceed to Checkout</button>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section id="checkoutPage" class="page" style="display:none;">
+        <h2>Checkout</h2>
+
+        <label>Name:</label>
+        <input type="text" placeholder="Your Name">
+
+        <label>Address:</label>
+        <input type="text" placeholder="Delivery Address">
+
+        <label>Phone:</label>
+        <input type="text" placeholder="Phone Number">
+
+        <button id="payNowBtn" class="main-btn">Go to Payment</button>
+    </section>
+
+    <!-- PAYMENT -->
+    <section id="paymentPage" class="page" style="display:none;">
+        <h2>Payment Page</h2>
+
+        <label>Card Number:</label>
+        <input type="text" placeholder="xxxx-xxxx-xxxx-xxxx">
+
+        <label>Expiry Date:</label>
+        <input type="text" placeholder="MM/YY">
+
+        <label>CVV:</label>
+        <input type="text" placeholder="***">
+
+        <button class="main-btn" onclick="alert('Payment Successful!')">Pay Now</button>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="loginPage" class="page" style="display:none;">
+        <h2>Login</h2>
+
+        <input type="text" placeholder="Email">
+        <input type="password" placeholder="Password">
+
+        <button class="main-btn">Login</button>
+
+        <p class="switch-text">Don't have an account? 
+            <span id="goToRegister">Register</span>
+        </p>
+    </section>
+
+    <!-- REGISTER PAGE -->
+    <section id="registerPage" class="page" style="display:none;">
+        <h2>Create Account</h2>
+
+        <input type="text" placeholder="Full Name">
+        <input type="text" placeholder="Email">
+        <input type="password" placeholder="Password">
+
+        <button class="main-btn">Register</button>
+
+        <p class="switch-text">Already registered? 
+            <span id="goToLogin">Login</span>
+        </p>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>

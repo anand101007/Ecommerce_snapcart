@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register — NovaStore</title><link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header"><div class="brand"><div class="logo">NS</div><div class="brand-text"><h1>NovaStore</h1></div></div><div></div><div class="header-actions"><a href="index.html" class="btn">Home</a></div></header>
+
+  <main class="container" id="main">
+    <section class="content" style="grid-column:1/-1">
+      <div class="card" style="max-width:520px;margin:auto">
+        <h2>Create account</h2>
+        <form id="regForm" style="display:flex;flex-direction:column;gap:10px">
+          <input id="name" placeholder="Full name" required>
+          <input id="email" type="email" placeholder="Email" required>
+          <input id="password" type="password" placeholder="Password (min 6 chars)" required>
+          <div style="display:flex;gap:8px">
+            <button class="btn primary" type="submit">Register</button>
+            <a href="login.html" class="btn">Login</a>
+          </div>
+        </form>
+        <div id="msg" class="muted" style="margin-top:8px"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('regForm');
+    const msg = document.getElementById('msg');
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const password = document.getElementById('password').value;
+      if(password.length < 6){ msg.textContent = 'Password too short.'; return; }
+      const users = JSON.parse(localStorage.getItem('ns_users')||'[]');
+      if(users.find(u=>u.email === email)){ msg.textContent = 'Email already registered.'; return; }
+      users.push({ name, email, password });
+      localStorage.setItem('ns_users', JSON.stringify(users));
+      msg.textContent = 'Account created. Redirecting to login...';
+      setTimeout(()=> location.href='login.html', 800);
+    });
+  </script>
+</body>
+</html>
